@@ -33,6 +33,21 @@ esp_err_t http_event_handler(esp_http_client_event_t *event_data)
 {
   switch (event_data->event_id)
   {
+  case HTTP_EVENT_ON_HEADER:
+  {
+    http_rest_recv_buffer_t *response_buffer = (http_rest_recv_buffer_t *) event_data->user_data;
+    if (response_buffer && event_data->header_key && event_data->header_value) {
+      if (strcasecmp(event_data->header_key, "Content-Type") == 0) {
+        // Store Content-Type truncated to fit
+        size_t n = strnlen(event_data->header_value, sizeof(response_buffer->content_type) - 1);
+        memcpy(response_buffer->content_type, event_data->header_value, n);
+        response_buffer->content_type[n] = '\0';
+        ESP_LOGD(TAG, "Header Content-Type: %s", response_buffer->content_type);
+      }
+    }
+  }
+  break;
+
   case HTTP_EVENT_ON_DATA:
   {
     http_rest_recv_buffer_t *response_buffer = (http_rest_recv_buffer_t *)event_data->user_data;
@@ -41,7 +56,13 @@ esp_err_t http_event_handler(esp_http_client_event_t *event_data)
     ESP_LOGV(TAG, "DATA: %s", (char *)event_data->data);
 
     // Increase the buffer size to fit the new data
-    response_buffer->buffer = realloc(response_buffer->buffer, response_buffer->buffer_len + event_data->data_len + 1);
+    uint8_t *newbuf = realloc(response_buffer->buffer, response_buffer->buffer_len + event_data->data_len + 1);
+    if (newbuf == NULL) {
+      ESP_LOGE(TAG, "Out of memory growing HTTP buffer to %d bytes",
+               response_buffer->buffer_len + event_data->data_len + 1);
+      return ESP_ERR_NO_MEM;
+    }
+    response_buffer->buffer = newbuf;
     ESP_LOGV(TAG, "Buffer realloced to %d bytes", response_buffer->buffer_len + event_data->data_len + 1);
 
     // Copy the new data to the buffer

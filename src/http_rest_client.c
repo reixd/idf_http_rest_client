@@ -46,6 +46,7 @@ esp_err_t http_rest_client_init_cert(char *cert, size_t cert_len)
     return ESP_FAIL;
   }
   strncpy(certificate, cert, cert_len);
+  certificate[cert_len] = '\0';
   ESP_LOGD(TAG, "Initialized certificate");
   return ESP_OK;
 }
@@ -53,6 +54,7 @@ esp_err_t http_rest_client_init_cert(char *cert, size_t cert_len)
 esp_err_t http_rest_client_deinit_cert(void)
 {
   free(certificate);
+  certificate = NULL;
   ESP_LOGD(TAG, "Deinitialized certificate");
   return ESP_OK;
 }
@@ -330,6 +332,10 @@ void http_rest_client_cleanup(http_rest_recv_buffer_t *http_rest_recv_buffer)
   if (http_rest_recv_buffer->buffer != NULL)
   {
     free(http_rest_recv_buffer->buffer);
+    http_rest_recv_buffer->buffer = NULL;
   }
+  http_rest_recv_buffer->buffer_len = 0;
+  http_rest_recv_buffer->status_code = 0;
+  http_rest_recv_buffer->content_type[0] = '\0';
   ESP_LOGD(TAG, "Cleaned up http_rest_recv_buffer");
 }

@@ -34,6 +34,7 @@ typedef struct http_rest_recv_buffer_t
   uint8_t *buffer;
   int buffer_len;
   int status_code;
+  char content_type[64];  // Response Content-Type (if provided)
 
 } http_rest_recv_buffer_t;
 
