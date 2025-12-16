@@ -95,16 +95,16 @@ esp_err_t http_rest_client_get(char *url, http_rest_recv_buffer_t *http_rest_rec
 
   ESP_LOGD(TAG, "Get request complete");
 
-  if (ESP_OK != ret)
-  {
-    ESP_LOGE(TAG, "HTTP GET request failed: %s", esp_err_to_name(ret));
-    esp_http_client_cleanup(client);
-    return ret;
-  }
-
   int status_code = esp_http_client_get_status_code(client);
 
   http_rest_recv_buffer->status_code = status_code;
+
+  if (ESP_OK != ret)
+  {
+    ESP_LOGE(TAG, "HTTP GET request failed: status code %d - %s", status_code,  esp_err_to_name(ret));
+    esp_http_client_cleanup(client);
+    return ret;
+  }
 
   ESP_LOGD(TAG, "Cleaning up client before returning");
   esp_http_client_cleanup(client);
@@ -149,16 +149,16 @@ esp_err_t http_rest_client_get_with_auth(char *url, http_rest_recv_buffer_t *htt
 
   ESP_LOGD(TAG, "Get request complete");
 
-  if (ESP_OK != ret)
-  {
-    ESP_LOGE(TAG, "HTTP GET request failed: %s", esp_err_to_name(ret));
-    esp_http_client_cleanup(client);
-    return ret;
-  }
-
   int status_code = esp_http_client_get_status_code(client);
 
   http_rest_recv_buffer->status_code = status_code;
+
+  if (ESP_OK != ret)
+  {
+    ESP_LOGE(TAG, "HTTP GET request failed: status code %d - %s", status_code,  esp_err_to_name(ret));
+    esp_http_client_cleanup(client);
+    return ret;
+  }
 
   ESP_LOGD(TAG, "Cleaning up client before returning");
   esp_http_client_cleanup(client);
@@ -202,16 +202,16 @@ esp_err_t http_rest_client_delete(char *url, http_rest_recv_buffer_t *http_rest_
 
   ESP_LOGD(TAG, "Get request complete");
 
-  if (ESP_OK != ret)
-  {
-    ESP_LOGE(TAG, "HTTP GET request failed: %s", esp_err_to_name(ret));
-    esp_http_client_cleanup(client);
-    return ret;
-  }
-
   int status_code = esp_http_client_get_status_code(client);
 
   http_rest_recv_buffer->status_code = status_code;
+
+  if (ESP_OK != ret)
+  {
+    ESP_LOGE(TAG, "HTTP GET request failed: status code %d - %s", status_code,  esp_err_to_name(ret));
+    esp_http_client_cleanup(client);
+    return ret;
+  }
 
   ESP_LOGD(TAG, "Cleaning up client before returning");
   esp_http_client_cleanup(client);
@@ -256,16 +256,16 @@ esp_err_t http_rest_client_post(char *url, char *body_data, http_rest_recv_buffe
 
   ESP_LOGD(TAG, "Get request complete");
 
-  if (ESP_OK != ret)
-  {
-    ESP_LOGE(TAG, "HTTP GET request failed: %s", esp_err_to_name(ret));
-    esp_http_client_cleanup(client);
-    return ret;
-  }
-
   int status_code = esp_http_client_get_status_code(client);
 
   http_rest_recv_buffer->status_code = status_code;
+
+  if (ESP_OK != ret)
+  {
+    ESP_LOGE(TAG, "HTTP GET request failed: status code %d - %s", status_code,  esp_err_to_name(ret));
+    esp_http_client_cleanup(client);
+    return ret;
+  }
 
   ESP_LOGD(TAG, "Cleaning up client before returning");
   esp_http_client_cleanup(client);
@@ -310,16 +310,16 @@ esp_err_t http_rest_client_put(char *url, char *body_data, http_rest_recv_buffer
 
   ESP_LOGD(TAG, "Get request complete");
 
-  if (ESP_OK != ret)
-  {
-    ESP_LOGE(TAG, "HTTP GET request failed: %s", esp_err_to_name(ret));
-    esp_http_client_cleanup(client);
-    return ret;
-  }
-
   int status_code = esp_http_client_get_status_code(client);
 
   http_rest_recv_buffer->status_code = status_code;
+
+  if (ESP_OK != ret)
+  {
+    ESP_LOGE(TAG, "HTTP GET request failed: status code %d - %s", status_code,  esp_err_to_name(ret));
+    esp_http_client_cleanup(client);
+    return ret;
+  }
 
   ESP_LOGD(TAG, "Cleaning up client before returning");
   esp_http_client_cleanup(client);

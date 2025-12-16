@@ -57,13 +57,14 @@ esp_err_t http_rest_client_get_json(char *url, http_rest_recv_json_t *http_rest_
   }
 
   ret = http_rest_client_get(url, &http_rest_recv_buffer);
+
+  if (http_rest_recv_json)
+    http_rest_recv_json->status_code = http_rest_recv_buffer.status_code;
+
   if (ret != ESP_OK) {
     ESP_LOGE(TAG, "HTTP GET request failed: %s", esp_err_to_name(ret));
-    if (http_rest_recv_json) http_rest_recv_json->status_code = 0; // no HTTP response
     return ret;
   }
-
-  if (http_rest_recv_json) http_rest_recv_json->status_code = http_rest_recv_buffer.status_code;
 
   // Non-2xx considered error
   if (http_rest_recv_buffer.status_code >= 300) {
@@ -72,7 +73,7 @@ esp_err_t http_rest_client_get_json(char *url, http_rest_recv_json_t *http_rest_
     goto cleanup;
   }
 
-  // 204 No Content is valid success
+  // 204 No Content is a valid success
   if (http_rest_recv_buffer.status_code == 204) {
     ret = ESP_OK;
     goto cleanup;
@@ -114,13 +115,14 @@ esp_err_t http_rest_client_get_json_with_auth(char *url, http_rest_recv_json_t *
   }
 
   ret = http_rest_client_get_with_auth(url, &http_rest_recv_buffer, authString);
+
+  if (http_rest_recv_json)
+    http_rest_recv_json->status_code = http_rest_recv_buffer.status_code;
+
   if (ret != ESP_OK) {
     ESP_LOGE(TAG, "HTTP GET (auth) request failed: %s", esp_err_to_name(ret));
-    if (http_rest_recv_json) http_rest_recv_json->status_code = 0;
     return ret;
   }
-
-  if (http_rest_recv_json) http_rest_recv_json->status_code = http_rest_recv_buffer.status_code;
 
   if (http_rest_recv_buffer.status_code >= 300) {
     ESP_LOGE(TAG, "HTTP GET (auth) failed with status code %d", http_rest_recv_buffer.status_code);
@@ -168,13 +170,14 @@ esp_err_t http_rest_client_delete_json(char *url, http_rest_recv_json_t *http_re
   }
 
   ret = http_rest_client_delete(url, &http_rest_recv_buffer);
+
+  if (http_rest_recv_json)
+    http_rest_recv_json->status_code = http_rest_recv_buffer.status_code;
+
   if (ret != ESP_OK) {
     ESP_LOGE(TAG, "HTTP DELETE request failed: %s", esp_err_to_name(ret));
-    if (http_rest_recv_json) http_rest_recv_json->status_code = 0;
     return ret;
   }
-
-  if (http_rest_recv_json) http_rest_recv_json->status_code = http_rest_recv_buffer.status_code;
 
   if (http_rest_recv_buffer.status_code >= 300) {
     ESP_LOGE(TAG, "HTTP DELETE failed with status code %d", http_rest_recv_buffer.status_code);
@@ -227,13 +230,13 @@ esp_err_t http_rest_client_post_json(char *url, cJSON *body_json, http_rest_recv
   ret = http_rest_client_post(url, body_data, &http_rest_recv_buffer);
   free(body_data);
 
+  if (http_rest_recv_json)
+    http_rest_recv_json->status_code = http_rest_recv_buffer.status_code;
+
   if (ret != ESP_OK) {
     ESP_LOGE(TAG, "HTTP POST request failed: %s", esp_err_to_name(ret));
-    if (http_rest_recv_json) http_rest_recv_json->status_code = 0;
     return ret;
   }
-
-  if (http_rest_recv_json) http_rest_recv_json->status_code = http_rest_recv_buffer.status_code;
 
   if (http_rest_recv_buffer.status_code >= 300) {
     ESP_LOGE(TAG, "HTTP POST failed with status code %d", http_rest_recv_buffer.status_code);
@@ -286,13 +289,13 @@ esp_err_t http_rest_client_put_json(char *url, cJSON *body_json, http_rest_recv_
   ret = http_rest_client_put(url, body_data, &http_rest_recv_buffer);
   free(body_data);
 
+  if (http_rest_recv_json)
+    http_rest_recv_json->status_code = http_rest_recv_buffer.status_code;
+
   if (ret != ESP_OK) {
     ESP_LOGE(TAG, "HTTP PUT request failed: %s", esp_err_to_name(ret));
-    if (http_rest_recv_json) http_rest_recv_json->status_code = 0;
     return ret;
   }
-
-  if (http_rest_recv_json) http_rest_recv_json->status_code = http_rest_recv_buffer.status_code;
 
   if (http_rest_recv_buffer.status_code >= 300) {
     ESP_LOGE(TAG, "HTTP PUT failed with status code %d", http_rest_recv_buffer.status_code);
